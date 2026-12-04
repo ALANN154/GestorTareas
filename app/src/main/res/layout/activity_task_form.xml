@@ -12,28 +12,28 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"
-        android:text="Nueva tarea"
+        android:text="@string/nueva_tarea"
         android:textSize="26sp" />
 
     <EditText
         android:id="@+id/etTitulo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Nombre de la tarea"
+        android:hint="@string/nombre_tarea"
         android:inputType="text" />
 
     <EditText
         android:id="@+id/etDescripcion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Descripción"
+        android:hint="@string/descripcion"
         android:inputType="textMultiLine" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="Prioridad" />
+        android:text="@string/prioridad" />
 
     <Spinner
         android:id="@+id/spPrioridad"
@@ -44,7 +44,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="Categoría" />
+        android:text="@string/categoria" />
 
     <Spinner
         android:id="@+id/spCategoria"
@@ -56,7 +56,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="Estado"
+        android:text="@string/estado"
         android:visibility="gone" />
 
     <Spinner
@@ -70,7 +70,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="Urgente" />
+        android:text="@string/urgente" />
 
     <Button
         android:id="@+id/btnGuardar"
@@ -78,7 +78,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="24dp"
-        android:text="Guardar" />
+        android:text="@string/guardar" />
 
     <Button
         android:id="@+id/btnEliminar"
@@ -86,7 +86,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="8dp"
-        android:text="Eliminar tarea"
+        android:text="@string/eliminar_tarea"
         android:visibility="gone" />
 
 </LinearLayout>

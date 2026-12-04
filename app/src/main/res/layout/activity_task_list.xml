@@ -11,7 +11,6 @@
         android:id="@+id/tvBienvenida"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Tareas"
         android:textSize="26sp" />
 
     <EditText
@@ -19,7 +18,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:hint="Buscar tarea"
+        android:hint="@string/buscar_tarea"
         android:inputType="text" />
 
     <LinearLayout
@@ -64,7 +63,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:gravity="center"
-        android:text="No hay tareas para mostrar"
+        android:text="@string/sin_tareas"
         android:visibility="gone" />
 
     <ListView
@@ -78,6 +77,12 @@
         android:id="@+id/btnNuevaTarea"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Asignar nueva tarea" />
+        android:text="@string/asignar_tarea" />
+
+    <Button
+        android:id="@+id/btnConfiguracion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/configuracion" />
 
 </LinearLayout>
