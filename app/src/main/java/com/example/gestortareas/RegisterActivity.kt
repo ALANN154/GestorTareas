@@ -2,6 +2,7 @@ package com.example.gestortareas
 
 import android.os.Bundle
 import android.util.Log
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
@@ -32,6 +33,7 @@ class RegisterActivity : AppCompatActivity() {
         val etEmail = findViewById<EditText>(R.id.etEmail)
         val etPassword = findViewById<EditText>(R.id.etPassword)
         val btnCrearCuenta = findViewById<Button>(R.id.btnCrearCuenta)
+        val progreso = findViewById<View>(R.id.progreso)
 
         val repo = UserRepository(AppDatabase.getInstance(this).userDao())
 
@@ -48,6 +50,7 @@ class RegisterActivity : AppCompatActivity() {
 
             // Se desactiva el botón para que no se mande dos veces mientras espera
             btnCrearCuenta.isEnabled = false
+            progreso.visibility = View.VISIBLE
             lifecycleScope.launch {
                 try {
                     // 1. Primero se guarda en el teléfono: con esta cuenta se inicia sesión
@@ -66,6 +69,7 @@ class RegisterActivity : AppCompatActivity() {
                     mostrar(getString(R.string.error_operacion))
                 } finally {
                     btnCrearCuenta.isEnabled = true
+                    progreso.visibility = View.GONE
                 }
             }
         }

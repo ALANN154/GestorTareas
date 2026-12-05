@@ -32,7 +32,9 @@
     <string name="restablecer_config">Restablecer configuración</string>
     <string name="cerrar_sesion">Cerrar sesión</string>
     <string name="config_restablecida">Configuración restablecida</string>
-
+    <string name="login_bienvenida">¡Hola!</string>
+    <string name="login_subtitulo">Inicia sesión para continuar</string>
+    <string name="registro_subtitulo">Crea tu cuenta para guardar tus tareas</string>
     <string name="nombre">Nombre</string>
     <string name="nueva_tarea">Nueva tarea</string>
     <string name="editar_tarea">Editar tarea</string>

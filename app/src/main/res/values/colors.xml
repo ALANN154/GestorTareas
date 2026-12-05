@@ -2,4 +2,39 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Tema claro -->
+    <color name="tema_primary">#00695C</color>
+    <color name="tema_on_primary">#FFFFFF</color>
+    <color name="tema_primary_container">#B2DFDB</color>
+    <color name="tema_on_primary_container">#00251F</color>
+    <color name="tema_secondary">#B35900</color>
+    <color name="tema_on_secondary">#FFFFFF</color>
+    <color name="tema_secondary_container">#FFDDB8</color>
+    <color name="tema_on_secondary_container">#2B1700</color>
+    <color name="tema_background">#F4F8F6</color>
+    <color name="tema_on_background">#191C1B</color>
+    <color name="tema_surface">#FFFFFF</color>
+    <color name="tema_on_surface">#191C1B</color>
+    <color name="tema_surface_variant">#DBE5E0</color>
+    <color name="tema_on_surface_variant">#3F4945</color>
+    <color name="tema_outline">#6F7975</color>
+    <color name="tema_outline_variant">#BFC9C4</color>
+    <color name="tema_error">#BA1A1A</color>
+    <color name="tema_on_error">#FFFFFF</color>
+    <color name="tema_error_container">#FFDAD6</color>
+    <color name="tema_on_error_container">#410002</color>
+
+    <!-- Etiquetas de estado (se usan en la parte 2) -->
+    <color name="estado_pendiente_fondo">#FFE8CC</color>
+    <color name="estado_pendiente_texto">#7A3E00</color>
+    <color name="estado_progreso_fondo">#D6E7FF</color>
+    <color name="estado_progreso_texto">#0B3A75</color>
+    <color name="estado_completada_fondo">#D4EFD9</color>
+    <color name="estado_completada_texto">#12521F</color>
+
+    <!-- Franja de prioridad (se usa en la parte 2) -->
+    <color name="prioridad_alta">#C62828</color>
+    <color name="prioridad_media">#F9A825</color>
+    <color name="prioridad_baja">#2E7D32</color>
 </resources>
