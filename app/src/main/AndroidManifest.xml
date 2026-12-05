@@ -26,10 +26,6 @@
         </activity>
 
         <activity
-            android:name=".UsuariosActivity"
-            android:exported="false" />
-
-        <activity
             android:name=".RegisterActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
