@@ -1,18 +1,12 @@
 package com.example.gestortareas
 
-import com.example.gestortareas.data.PreferencesManager
-import com.example.gestortareas.sensores.DetectorDeLuz
-import com.google.android.material.snackbar.Snackbar
-import kotlinx.coroutines.flow.first
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
-import android.widget.Button
 import android.widget.EditText
-import android.widget.ListView
 import android.widget.Spinner
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
@@ -21,30 +15,35 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.doOnTextChanged
 import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.example.gestortareas.adaptadores.TareasAdapter
 import com.example.gestortareas.data.AppDatabase
+import com.example.gestortareas.data.PreferencesManager
 import com.example.gestortareas.data.TaskEntity
 import com.example.gestortareas.logic.Opciones
 import com.example.gestortareas.repository.TaskRepository
+import com.example.gestortareas.sensores.DetectorDeLuz
+import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class TaskListActivity : AppCompatActivity() {
 
     private var userId = -1
     private lateinit var repo: TaskRepository
-    private lateinit var lvTareas: ListView
+    private lateinit var prefs: PreferencesManager
+    private lateinit var detectorDeLuz: DetectorDeLuz
+    private lateinit var adapter: TareasAdapter
     private lateinit var tvVacio: TextView
     private lateinit var etBuscar: EditText
     private lateinit var spFiltroEstado: Spinner
     private lateinit var spFiltroPrioridad: Spinner
     private lateinit var spFiltroCategoria: Spinner
     private lateinit var spOrden: Spinner
-    private var tareas: List<TaskEntity> = emptyList()
     private var jobCarga: Job? = null
-
-    private lateinit var prefs: PreferencesManager
-    private lateinit var detectorDeLuz: DetectorDeLuz
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -69,17 +68,25 @@ class TaskListActivity : AppCompatActivity() {
         detectorDeLuz = DetectorDeLuz(this) { sugerirModoOscuro() }
 
         val tvBienvenida = findViewById<TextView>(R.id.tvBienvenida)
-        lvTareas = findViewById(R.id.lvTareas)
+        val rvTareas = findViewById<RecyclerView>(R.id.rvTareas)
         tvVacio = findViewById(R.id.tvVacio)
         etBuscar = findViewById(R.id.etBuscar)
         spFiltroEstado = findViewById(R.id.spFiltroEstado)
         spFiltroPrioridad = findViewById(R.id.spFiltroPrioridad)
         spFiltroCategoria = findViewById(R.id.spFiltroCategoria)
         spOrden = findViewById(R.id.spOrden)
-        val btnNuevaTarea = findViewById<Button>(R.id.btnNuevaTarea)
-        val btnConfiguracion = findViewById<Button>(R.id.btnConfiguracion)
+        val btnNuevaTarea = findViewById<View>(R.id.btnNuevaTarea)
+        val btnConfiguracion = findViewById<View>(R.id.btnConfiguracion)
 
         tvBienvenida.text = getString(R.string.tareas_de, nombre)
+
+        // Lista de tarjetas (en tabletas se acomoda en dos columnas)
+        adapter = TareasAdapter(
+            alTocar = { tarea -> abrirTarea(tarea) },
+            alCompletar = { tarea, marcada -> completarTarea(tarea, marcada) }
+        )
+        rvTareas.layoutManager = GridLayoutManager(this, resources.getInteger(R.integer.columnas_tareas))
+        rvTareas.adapter = adapter
 
         spFiltroEstado.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, Opciones.filtroEstados)
         spFiltroPrioridad.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, Opciones.filtroPrioridades)
@@ -114,16 +121,6 @@ class TaskListActivity : AppCompatActivity() {
         btnConfiguracion.setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
-
-        lvTareas.setOnItemClickListener { _, _, position, _ ->
-            val tarea = tareas.getOrNull(position)
-            if (tarea != null) {
-                val intent = Intent(this, TaskFormActivity::class.java)
-                intent.putExtra("userId", userId)
-                intent.putExtra("taskId", tarea.id)
-                startActivity(intent)
-            }
-        }
     }
 
     override fun onResume() {
@@ -141,17 +138,25 @@ class TaskListActivity : AppCompatActivity() {
         }
     }
 
-    // Si hay poca luz y el modo oscuro está apagado, se sugiere activarlo
-    private fun sugerirModoOscuro() {
+    private fun abrirTarea(tarea: TaskEntity) {
+        val intent = Intent(this, TaskFormActivity::class.java)
+        intent.putExtra("userId", userId)
+        intent.putExtra("taskId", tarea.id)
+        startActivity(intent)
+    }
+
+    // Se llama al marcar o desmarcar el casillero de una tarjeta
+    private fun completarTarea(tarea: TaskEntity, marcada: Boolean) {
+        val nuevoEstado = if (marcada) "Completada" else "Pendiente"
         lifecycleScope.launch {
-            if (!prefs.modoOscuro.first()) {
-                Snackbar.make(findViewById(R.id.main), R.string.poca_luz_sugerencia, Snackbar.LENGTH_LONG)
-                    .setDuration(8000)
-                    .setAction(R.string.activar) {
-                        lifecycleScope.launch { prefs.guardarModoOscuro(true) }
-                    }
-                    .show()
+            try {
+                repo.actualizar(tarea.copy(estado = nuevoEstado))
+            } catch (e: Exception) {
+                if (e is CancellationException) throw e
+                Log.e("Tareas", "Error al cambiar el estado", e)
+                Snackbar.make(findViewById(R.id.main), R.string.error_operacion, Snackbar.LENGTH_LONG).show()
             }
+            cargarTareas()
         }
     }
 
@@ -171,39 +176,44 @@ class TaskListActivity : AppCompatActivity() {
         jobCarga?.cancel()
         jobCarga = lifecycleScope.launch {
             try {
-                tareas = repo.buscar(userId, texto, estado, prioridad, categoria, orden)
-                mostrarTareas(hayFiltros)
+                val tareas = repo.buscar(userId, texto, estado, prioridad, categoria, orden)
+                adapter.submitList(tareas)
+                mostrarEstadoVacio(tareas.isEmpty(), hayFiltros)
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
 
                 Log.e("Tareas", "Error al cargar las tareas", e)
-                tareas = emptyList()
-                lvTareas.adapter = null
+                adapter.submitList(emptyList())
                 tvVacio.text = getString(R.string.error_cargar_tareas)
                 tvVacio.visibility = View.VISIBLE
             }
         }
     }
 
-    private fun mostrarTareas(hayFiltros: Boolean) {
-        val textos = tareas.map {
-            var linea = "${it.titulo}\n${it.categoria} · ${it.prioridad} · ${it.estado}"
-            if (it.urgente) {
-                linea = linea + " · " + getString(R.string.urgente).uppercase()
-            }
-            linea
-        }
-        lvTareas.adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, textos)
-
-        if (tareas.isEmpty()) {
-            if (hayFiltros) {
-                tvVacio.text = getString(R.string.sin_resultados)
-            } else {
-                tvVacio.text = getString(R.string.sin_tareas_aun)
-            }
-            tvVacio.visibility = View.VISIBLE
-        } else {
+    private fun mostrarEstadoVacio(vacia: Boolean, hayFiltros: Boolean) {
+        if (!vacia) {
             tvVacio.visibility = View.GONE
+            return
+        }
+        if (hayFiltros) {
+            tvVacio.text = getString(R.string.sin_resultados)
+        } else {
+            tvVacio.text = getString(R.string.sin_tareas_aun)
+        }
+        tvVacio.visibility = View.VISIBLE
+    }
+
+    // Si hay poca luz y el modo oscuro está apagado, se sugiere activarlo
+    private fun sugerirModoOscuro() {
+        lifecycleScope.launch {
+            if (!prefs.modoOscuro.first()) {
+                Snackbar.make(findViewById(R.id.main), R.string.poca_luz_sugerencia, Snackbar.LENGTH_LONG)
+                    .setDuration(8000)
+                    .setAction(R.string.activar) {
+                        lifecycleScope.launch { prefs.guardarModoOscuro(true) }
+                    }
+                    .show()
+            }
         }
     }
 }

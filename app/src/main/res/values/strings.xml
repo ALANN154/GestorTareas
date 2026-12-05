@@ -58,4 +58,7 @@
     <string name="confirmar_eliminar">¿Seguro que quieres eliminar esta tarea?</string>
     <string name="si">Sí</string>
     <string name="cancelar">Cancelar</string>
+    <string name="ordenar_por">Ordenar por</string>
+    <string name="marcar_completada">Marcar como completada</string>
+    <string name="seccion_preferencias">Preferencias</string>
 </resources>

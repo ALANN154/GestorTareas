@@ -1,3 +1,5 @@
 <resources>
     <dimen name="pad_horizontal">120dp</dimen>
+    <dimen name="pad_lista">32dp</dimen>
+    <integer name="columnas_tareas">2</integer>
 </resources>

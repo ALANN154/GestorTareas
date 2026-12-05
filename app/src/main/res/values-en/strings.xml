@@ -59,4 +59,7 @@
     <string name="login_bienvenida">Hello!</string>
     <string name="login_subtitulo">Log in to continue</string>
     <string name="registro_subtitulo">Create your account to save your tasks</string>
+    <string name="ordenar_por">Sort by</string>
+    <string name="marcar_completada">Mark as completed</string>
+    <string name="seccion_preferencias">Preferences</string>
 </resources>
