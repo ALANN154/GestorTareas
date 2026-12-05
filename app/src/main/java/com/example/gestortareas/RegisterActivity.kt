@@ -15,6 +15,7 @@ import com.example.gestortareas.data.AppDatabase
 import com.example.gestortareas.logic.ErroresRed
 import com.example.gestortareas.logic.Validador
 import com.example.gestortareas.repository.UserRepository
+import com.example.gestortareas.utilidades.ajustarAMargenesYTeclado
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
@@ -23,11 +24,7 @@ class RegisterActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_register)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+        findViewById<View>(R.id.main).ajustarAMargenesYTeclado()
 
         val etNombre = findViewById<EditText>(R.id.etNombre)
         val etEmail = findViewById<EditText>(R.id.etEmail)

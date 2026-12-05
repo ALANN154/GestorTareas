@@ -2,6 +2,7 @@ package com.example.gestortareas
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.RadioGroup
@@ -17,6 +18,7 @@ import com.example.gestortareas.data.PreferencesManager
 import com.example.gestortareas.logic.DireccionServidor
 import com.example.gestortareas.repository.ResultadoConexion
 import com.example.gestortareas.repository.ServidorRepository
+import com.example.gestortareas.utilidades.ajustarAMargenesYTeclado
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -25,11 +27,7 @@ class SettingsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_settings)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+        findViewById<View>(R.id.main).ajustarAMargenesYTeclado()
 
         val swModoOscuro = findViewById<SwitchCompat>(R.id.swModoOscuro)
         val swNotificaciones = findViewById<SwitchCompat>(R.id.swNotificaciones)

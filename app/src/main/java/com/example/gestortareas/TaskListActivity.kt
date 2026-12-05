@@ -24,6 +24,7 @@ import com.example.gestortareas.data.TaskEntity
 import com.example.gestortareas.logic.Opciones
 import com.example.gestortareas.repository.TaskRepository
 import com.example.gestortareas.sensores.DetectorDeLuz
+import com.example.gestortareas.utilidades.ajustarAMargenesYTeclado
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -49,11 +50,7 @@ class TaskListActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_task_list)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+        findViewById<View>(R.id.main).ajustarAMargenesYTeclado()
 
         userId = intent.getIntExtra("userId", -1)
         val nombre = intent.getStringExtra("nombre") ?: ""

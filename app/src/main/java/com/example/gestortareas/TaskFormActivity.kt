@@ -21,6 +21,7 @@ import com.example.gestortareas.data.TaskEntity
 import com.example.gestortareas.logic.Opciones
 import com.example.gestortareas.logic.Validador
 import com.example.gestortareas.repository.TaskRepository
+import com.example.gestortareas.utilidades.ajustarAMargenesYTeclado
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
@@ -29,11 +30,7 @@ class TaskFormActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_task_form)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+        findViewById<View>(R.id.main).ajustarAMargenesYTeclado()
 
         val userId = intent.getIntExtra("userId", -1)
         val taskId = intent.getIntExtra("taskId", -1)
