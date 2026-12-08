@@ -54,3 +54,5 @@ class RegisterActivity : AppCompatActivity() {
         }
     }
 }
+
+// Actualizacion 2 de Marisol
