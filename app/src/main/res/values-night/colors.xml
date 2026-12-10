@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tema_primary">#4DB6AC</color>
+    <color name="tema_on_primary">#003731</color>
+    <color name="tema_primary_container">#005047</color>
+    <color name="tema_on_primary_container">#B2DFDB</color>
+    <color name="tema_secondary">#FFB870</color>
+    <color name="tema_on_secondary">#4A2800</color>
+    <color name="tema_secondary_container">#693C00</color>
+    <color name="tema_on_secondary_container">#FFDDB8</color>
+    <color name="tema_background">#0F1513</color>
+    <color name="tema_on_background">#E0E3E1</color>
+    <color name="tema_surface">#171D1B</color>
+    <color name="tema_on_surface">#E0E3E1</color>
+    <color name="tema_surface_variant">#3F4945</color>
+    <color name="tema_on_surface_variant">#BFC9C4</color>
+    <color name="tema_outline">#89938E</color>
+    <color name="tema_outline_variant">#3F4945</color>
+    <color name="tema_error">#FFB4AB</color>
+    <color name="tema_on_error">#690005</color>
+    <color name="tema_error_container">#93000A</color>
+    <color name="tema_on_error_container">#FFDAD6</color>
+
+    <color name="estado_pendiente_fondo">#5C3A12</color>
+    <color name="estado_pendiente_texto">#FFD9A8</color>
+    <color name="estado_progreso_fondo">#1B3F6B</color>
+    <color name="estado_progreso_texto">#CFE2FF</color>
+    <color name="estado_completada_fondo">#1F4D2B</color>
+    <color name="estado_completada_texto">#C7EBCF</color>
+
+    <color name="prioridad_alta">#EF5350</color>
+    <color name="prioridad_media">#FFCA28</color>
+    <color name="prioridad_baja">#66BB6A</color>
+</resources>

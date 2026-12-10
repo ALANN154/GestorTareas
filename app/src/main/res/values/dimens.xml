@@ -1,0 +1,5 @@
+<resources>
+    <dimen name="pad_horizontal">24dp</dimen>
+    <dimen name="pad_lista">16dp</dimen>
+    <integer name="columnas_tareas">1</integer>
+</resources>

@@ -1,8 +1,25 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
     <style name="Base.Theme.GestorTareas" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/tema_primary</item>
+        <item name="colorOnPrimary">@color/tema_on_primary</item>
+        <item name="colorPrimaryContainer">@color/tema_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/tema_on_primary_container</item>
+        <item name="colorSecondary">@color/tema_secondary</item>
+        <item name="colorOnSecondary">@color/tema_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/tema_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/tema_on_secondary_container</item>
+        <item name="android:colorBackground">@color/tema_background</item>
+        <item name="colorOnBackground">@color/tema_on_background</item>
+        <item name="colorSurface">@color/tema_surface</item>
+        <item name="colorOnSurface">@color/tema_on_surface</item>
+        <item name="colorSurfaceVariant">@color/tema_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/tema_on_surface_variant</item>
+        <item name="colorOutline">@color/tema_outline</item>
+        <item name="colorOutlineVariant">@color/tema_outline_variant</item>
+        <item name="colorError">@color/tema_error</item>
+        <item name="colorOnError">@color/tema_on_error</item>
+        <item name="colorErrorContainer">@color/tema_error_container</item>
+        <item name="colorOnErrorContainer">@color/tema_on_error_container</item>
     </style>
 
     <style name="Theme.GestorTareas" parent="Base.Theme.GestorTareas" />

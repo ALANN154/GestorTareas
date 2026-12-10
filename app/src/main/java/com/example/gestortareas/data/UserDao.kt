@@ -9,9 +9,10 @@ interface UserDao {
     @Insert
     suspend fun insertUser(user: UserEntity)
 
-    @Query("SELECT * FROM users WHERE email = :email AND password = :password LIMIT 1")
+    // COLLATE NOCASE: el correo no distingue mayúsculas (Alan@x.com es igual a alan@x.com)
+    @Query("SELECT * FROM users WHERE email = :email COLLATE NOCASE AND password = :password LIMIT 1")
     suspend fun login(email: String, password: String): UserEntity?
 
-    @Query("SELECT * FROM users WHERE email = :email LIMIT 1")
+    @Query("SELECT * FROM users WHERE email = :email COLLATE NOCASE LIMIT 1")
     suspend fun buscarPorEmail(email: String): UserEntity?
 }
